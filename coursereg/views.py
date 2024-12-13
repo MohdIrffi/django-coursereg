@@ -22,3 +22,6 @@ def logout_user(request):
     logout(request)
     return redirect('index')
 
+def register_user(request):
+    return render(request, 'register.html', {})
+
