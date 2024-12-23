@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="col-md-6 offset-md-3" style = "padding: 20px;">
+    <h1>Update User</h1>
+    <br>
+    <form method ="POST" action="">
+        {% csrf_token %}
+        {% if form.errors %}
+            <div role="alert">
+                <strong>Oops!</strong> Something went wrong.
+                <ul>
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+        {{ form.as_p }}
+        <br>
+        <button type="submit" class="btn btn-secondary">Update</button>
+    </form>
+</div>
+{% endblock %}

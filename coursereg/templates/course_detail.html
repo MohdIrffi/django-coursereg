@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 style="text-align:center">Course Detail</h2><br>
+<div class="container-lg" style="padding: 20px;border-style: solid;">
+    <div class="row">
+            <div class="col-md-11" style="margin:auto">
+            <h3>{{ course.cname }}</h3><br><br>
+            <table class="table">
+                <tbody>
+                    <tr>
+                        <th width="20%">Start Time</th>
+                        <td>{{ course.cstarttime }}</td>
+                    </tr>
+                    <tr>
+                        <th>End Time</th>
+                        <td>{{ course.cendtime }}</td>
+                    </tr>
+                    <tr>
+                        <th>Date</th>
+                        <td>{{ course.cdate }}</td>
+                    </tr>
+                    <tr>
+                        <th>Venue</th>
+                        <td>{{ course.cvenue }}</td>
+                    </tr>
+                    <tr>
+                        <th>Organizer</th>
+                        <td>{{ course.corganizer }}</td>
+                    </tr>
+                    <tr>
+                        <th>Description</th>
+                        <td><p>{{ course.cdesc }}<p></td>
+                    </tr>
+                    {% if request.user.is_staff == False %}
+                    <tr style="text-align:center">
+                        <td colspan="2">
+                            <div class="d-grid gap-2">
+                            <a href="{% url 'apply' user.id course.id %}" class="btn btn-secondary">Apply</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+            </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+
+<div class="container-md">
+<h1>My Courses</h1><br>
+{% if user.is_authenticated %}
+<table class="table">
+    <thead class="thead-dark">
+      <tr>
+        <th scope="col">Course Name</th>
+        <th scope="col">Status</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+{% if user_applications %}
+    {% for user_application in user_applications %}
+    <tr>
+        <th>{{ user_application.course}}</th>
+        <td>{{ user_application.get_status_display }}</td>
+        <td><a href="{% url 'delete_application' user.id user_application.course.id %}" class="btn btn-danger">Delete Application</a></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endif %}
+{% endif %}
+
+{% endblock %}
