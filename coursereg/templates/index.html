@@ -1,68 +1,68 @@
 {% extends "base.html" %}
 {% block content %}
 
-
-{%  if user.is_authenticated %}
-<h5>Welcome, {{ user.first_name }}</h5>
-<h3>All Courses:</h3>
-{% if courses %}
-    <table class="table">
-    <thead class="thead-dark">
-      <tr>
-        <th scope="col"></th>
-        <th scope="col">Course Name</th>
-        <th scope="col">Start Time</th>
-        <th scope="col">End Time</th>
-        <th scope="col">Date</th>
-        <th scope="col">Venue</th>
-        <th scope="col">Organizer</th>
-      </tr>
-    </thead>
-    <tbody>
-    {% for course in courses %}
-        <tr>
+{% if user.is_authenticated %}
+<div class="container">
+  <h3 class="text-center">All Courses:</h3>
+  {% if courses %}
+    <div class="table-responsive">
+      <table class="table table-hover mx-auto" style="width: auto;">
+        <thead class="thead-dark">
+          <tr>
+            <th scope="col"></th>
+            <th scope="col">Course Name</th>
+            <th scope="col">Start Time</th>
+            <th scope="col">End Time</th>
+            <th scope="col">Date</th>
+            <th scope="col">Venue</th>
+            <th scope="col">Organizer</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for course in courses %}
+          <tr onclick="window.location='{% url 'course_detail' course.id %}'" style="cursor: pointer;">
             <th>{{ course.id}}</th>
-            <td><a href="{% url 'course_detail' course.id %}" class="nav-link">{{ course.cname }}</a></td>
+            <td>{{ course.cname }}</td>
             <td>{{ course.cstarttime }}</td>
             <td>{{ course.cendtime }}</td>
             <td>{{ course.cdate }}</td>
             <td>{{ course.cvenue }}</td>
             <td>{{ course.corganizer }}</td>
-        </tr>
-        <br>
-    {% endfor %}
-    </tbody>
-    </table>
-{% endif %}
-
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% endif %}
+</div>
 {% else %}
-<div class="container-sm" style="background-color: #F6F3EE; padding: 20px;text-align: center;">
-<form method = "POST" action = "{% url 'index' %}">
+<div class="d-flex justify-content-center align-items-center" style="height: 100vh; background-color: #F6F3EE;">
+  <form method="POST" action="{% url 'index' %}" class="w-50">
     {% csrf_token %}
-    <div class="container mt-5 pt-5">
-        <div class="row">
-          <div class="col-12 col-sm-7 col-md-6 m-auto">
-            <div class="card border-0 shadow">
-              <div class="card-body">
-                <svg class="mx-auto my-3" xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor" class="bi bi-person-circle" viewBox="0 0 16 16">
-                  <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
-                  <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z" />
-                </svg>
-                <h1>Login</h1>
-                <form action="">
-                  <input type="text" name="username" class="form-control my-4 py-2" placeholder="Username" required>
-                  <input type="password" name="password" class="form-control my-4 py-2" placeholder="Password" required>
-                  <div class="text-center mt-3">
-                    <button class="btn btn-secondary">Login</button><br><br>
-                    <a href="{% url 'register' %}">Don't Have An Account? Register Here</a>
-                  </div>
-                </form>
-              </div>
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-sm-7 col-md-6 m-auto">
+          <div class="card border-0 shadow">
+            <div class="card-body">
+              <svg class="mx-auto my-3" xmlns="http://www.w3.org/2000/svg" width="50" height="50" fill="currentColor" class="bi bi-person-circle" viewBox="0 0 16 16">
+                <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
+                <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8zm8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1z" />
+              </svg>
+              <h1 class="text-center">Login</h1>
+              <form action="">
+                <input type="text" name="username" class="form-control my-4 py-2" placeholder="Username" required>
+                <input type="password" name="password" class="form-control my-4 py-2" placeholder="Password" required>
+                <div class="text-center mt-3">
+                  <button class="btn btn-secondary">Login</button><br><br>
+                  <a href="{% url 'register' %}">Don't Have An Account? Register Here</a>
+                </div>
+              </form>
             </div>
           </div>
         </div>
       </div>
-</form>
+    </div>
+  </form>
 </div>
 {% endif %}
 
