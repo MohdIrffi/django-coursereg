@@ -85,6 +85,8 @@ def delete_application(request, user_id, course_id):
     return redirect('user_course', user_id)
 
 def course_detail(request, course_id):
+    applications = Application.objects.filter(course_id=course_id)
+    applications = applications.filter(staff_id=request.user.id).first()
     course = Course.objects.get(pk=course_id)
-    return render(request, 'course_detail.html', {'course': course})
+    return render(request, 'course_detail.html', {'course': course,'applications': applications})
 
