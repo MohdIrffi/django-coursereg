@@ -13,18 +13,17 @@ class CourseAdmin(admin.ModelAdmin):
     search_fields = ('cname', 'cdate', 'cvenue')
 
 class ApplicationAdmin(admin.ModelAdmin):
-    list_display = ('staff', 'course', 'date_applied', 'status')
+    list_display = ('user__first_name', 'course', 'date_applied', 'status')
     list_filter = ('status', 'date_applied','course')
-    search_fields = ('course', 'staff')
+    search_fields = ('course', 'user')
+
 
 #Show the courses applied by the staff in the staff admin page
 class CourseInline(admin.TabularInline):
-    model = Course.staff.through
+    model = Course.user.through
 
 class StaffAdmin(admin.ModelAdmin):
-    inlines = [
-        CourseInline,
-    ]
+
     list_display = ('user', 'department')
     list_filter = ('department',)
     search_fields = ('user', 'department')

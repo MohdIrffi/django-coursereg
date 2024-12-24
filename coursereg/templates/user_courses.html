@@ -19,7 +19,7 @@
         <tr>
           <th>{{ user_application.course}}</th>
           <td>{{ user_application.get_status_display }}</td>
-          <td><a href="{% url 'delete_application' user.id user_application.course.id %}" class="btn btn-danger">Delete Application</a></td>
+          <td><a href="{% url 'delete_application' user_application.course.id %}" class="btn btn-danger">Delete Application</a></td>
         </tr>
       {% endfor %}
     {% else %}

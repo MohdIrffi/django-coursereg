@@ -59,34 +59,34 @@ def update_user(request):
     return render(request, 'update_user.html', {'user_form': user_form, 'staff_form': staff_form})
 
 
-def apply(request, user_id, course_id):
+def apply(request,course_id):
     course = Course.objects.get(pk=course_id)
     #Check if user is already applied for the course
-    if course.application_set.filter(staff_id=user_id,course_id=course_id).exists():
+    if course.application_set.filter(user_id=request.user.id,course_id=course_id).exists():
         messages.error(request, 'You have already applied for this course.')
-        return redirect('user_course', user_id)
+        return redirect('user_course')
     else:
-        course.application_set.create(staff_id=user_id,course_id=course_id)
+        course.application_set.create(user_id=request.user.id,course_id=course_id)
         messages.success(request, 'Application submitted successfully.')
-    return redirect('user_course', user_id)
+    return redirect('user_course')
 
-def user_course(request, staff_id):
+def user_course(request):
     #Check if user is authenticated
     if request.user.is_authenticated:
-        user_applications = Application.objects.filter(staff_id=staff_id)
+        user_applications = Application.objects.filter(user_id=request.user.id)
         return render(request, 'user_courses.html', {'user_applications': user_applications})
     else:
         messages.error(request, 'Please login to view your courses.')
         return redirect('index')
         
-def delete_application(request, user_id, course_id):
-    Application.objects.filter(staff_id=user_id, course_id=course_id).delete()
+def delete_application(request,course_id):
+    Application.objects.filter(user_id=request.user.id, course_id=course_id).delete()
     messages.success(request, 'Application deleted successfully.')
-    return redirect('user_course', user_id)
+    return redirect('user_course')
 
 def course_detail(request, course_id):
     applications = Application.objects.filter(course_id=course_id)
-    applications = applications.filter(staff_id=request.user.id).first()
+    applications = applications.filter(user_id=request.user.id).first()
     course = Course.objects.get(pk=course_id)
     return render(request, 'course_detail.html', {'course': course,'applications': applications})
 

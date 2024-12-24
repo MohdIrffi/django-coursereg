@@ -14,7 +14,7 @@ class Staff(models.Model):
 
 
 class Course(models.Model):
-    staff = models.ManyToManyField(Staff, through='Application')
+    user = models.ManyToManyField(settings.AUTH_USER_MODEL, through='Application')
     cname = models.CharField(max_length=255)
     cstarttime = models.TimeField()
     cendtime = models.TimeField()
@@ -28,7 +28,7 @@ class Course(models.Model):
     
 class Application(models.Model):
     course = models.ForeignKey(Course, blank = True, null=True, on_delete=models.CASCADE)
-    staff = models.ForeignKey(Staff,blank = True, null=True, on_delete=models.CASCADE)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE)
     date_applied = models.DateTimeField(auto_now_add=True)
     
     status_choices = (
@@ -39,5 +39,5 @@ class Application(models.Model):
     status = models.CharField(max_length=1, choices=status_choices, default='P')
 
     def __str__(self):
-        return(f"{self.staff} - {self.course} - {self.get_status_display()}")
+        return(f"{self.user.first_name} - {self.course} - {self.get_status_display()}")
     
