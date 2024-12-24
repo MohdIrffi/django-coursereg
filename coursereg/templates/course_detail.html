@@ -40,9 +40,9 @@
                                         {% if applications.get_status_display == "Pending" %}
                                             <a href="{% url 'apply' user.id course.id %}" class="btn btn-secondary" readonly>Application Pending</a>
                                         {% elif applications.get_status_display == "Rejected" %}
-                                            <a href="{% url 'apply' user.id course.id %}" class="btn btn-secondary" readonly>Application Rejected</a>
+                                            <a href="{% url 'apply' user.id course.id %}" class="btn btn-danger" readonly>Application Rejected</a>
                                         {% elif applications.get_status_display == "Approved" %}
-                                            <a href="{% url 'apply' user.id course.id %}" class="btn btn-secondary" readonly>Application Approved</a>
+                                            <a href="{% url 'apply' user.id course.id %}" class="btn btn-success" readonly>Application Approved</a>
                                         {% endif %}
                                     {% else %}
                                         <a href="{% url 'apply' user.id course.id %}" class="btn btn-secondary">Apply</a>
