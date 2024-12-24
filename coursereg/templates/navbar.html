@@ -20,6 +20,7 @@
         {% endif %}
         <span class="nav-item">
             {% if user.is_authenticated %}
+            {{ user.username }}
             <a class="nav-link" aria-current="page" href="{% url 'logout' %}">Logout</a>
             {% endif %}
         </span>

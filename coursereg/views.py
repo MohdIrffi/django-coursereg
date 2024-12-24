@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
-from .forms import RegisterForm,UpdateUserForm
+from .forms import RegisterForm,UpdateUserForm,UpdateStaffForm
 from .models import Course, Application
 
 
@@ -46,14 +46,18 @@ def register_user(request):
 
 def update_user(request):
     if request.method == 'POST':
-        form = UpdateUserForm(request.POST, instance=request.user)
-        if form.is_valid():
-            form.save()
+        user_form = UpdateUserForm(request.POST, instance=request.user)
+        staff_form = UpdateStaffForm(request.POST, instance=request.user.staff)
+        if user_form.is_valid() and staff_form.is_valid():
+            user_form.save()
+            staff_form.save()
             messages.success(request, 'Account was successfully updated.')
             return redirect('index')
     else:
-        form = UpdateUserForm(instance=request.user)
-    return render(request, 'update_user.html', {'form': form})
+        user_form = UpdateUserForm(instance=request.user)
+        staff_form = UpdateStaffForm(instance=request.user.staff)
+    return render(request, 'update_user.html', {'user_form': user_form, 'staff_form': staff_form})
+
 
 def apply(request, user_id, course_id):
     course = Course.objects.get(pk=course_id)
