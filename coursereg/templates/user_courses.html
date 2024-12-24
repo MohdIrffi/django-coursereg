@@ -14,15 +14,19 @@
       </tr>
     </thead>
     <tbody>
-{% if user_applications %}
-    {% for user_application in user_applications %}
-    <tr>
-        <th>{{ user_application.course}}</th>
-        <td>{{ user_application.get_status_display }}</td>
-        <td><a href="{% url 'delete_application' user.id user_application.course.id %}" class="btn btn-danger">Delete Application</a></td>
-    </tr>
-    {% endfor %}
-    </tbody>
+    {% if user_applications %}
+      {% for user_application in user_applications %}
+        <tr>
+          <th>{{ user_application.course}}</th>
+          <td>{{ user_application.get_status_display }}</td>
+          <td><a href="{% url 'delete_application' user.id user_application.course.id %}" class="btn btn-danger">Delete Application</a></td>
+        </tr>
+      {% endfor %}
+    {% else %}
+      <tr>
+        <td colspan="3">No applications found.</td>
+      </tr>
+  </tbody>
 </table>
 </div>
 {% endif %}
