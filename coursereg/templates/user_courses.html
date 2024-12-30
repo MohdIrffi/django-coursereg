@@ -19,7 +19,11 @@
         <tr>
           <th>{{ user_application.course}}</th>
           <td>{{ user_application.get_status_display }}</td>
-          <td><a href="{% url 'delete_application' user_application.course.id %}" class="btn btn-danger">Delete Application</a></td>
+          {% if user_application.get_status_display == "Approved" %}
+            <td>No Action Can be Taken</td>
+          {% else %}
+            <td><a href="{% url 'delete_application' user_application.course.id %}" class="btn btn-danger">Delete Application</a></td>
+          {% endif %}
         </tr>
       {% endfor %}
     {% else %}
