@@ -3,6 +3,8 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from .forms import RegisterForm,UpdateUserForm,UpdateStaffForm
 from .models import Course, Application
+from django.http import JsonResponse
+
 
 
 def index(request):
@@ -23,6 +25,17 @@ def index(request):
             return redirect('index')
     else:
         return render(request, 'index.html', {'courses': courses })
+
+def all_courses(request):
+    courses = Course.objects.all()
+    output = []
+    for course in courses:
+        output.append({
+            'title': course.cname,
+            'id': course.id,                                                                                              
+            'date': course.cdate,
+        })
+    return JsonResponse(output, safe=False)
 
 def logout_user(request):
     logout(request)

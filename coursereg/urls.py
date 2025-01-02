@@ -10,4 +10,5 @@ urlpatterns = [
     path('delete_application/<int:course_id>/', views.delete_application, name='delete_application'),
     path('apply/<int:course_id>/', views.apply, name='apply'),
     path('course_detail/<int:course_id>/', views.course_detail, name='course_detail'),
+    path('all_courses/', views.all_courses, name='all_courses'),
 ]

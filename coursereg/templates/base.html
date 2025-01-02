@@ -27,6 +27,11 @@
         <script>
             $(document).ready(function(){
               var calendar = $('#calendar').fullCalendar({
+                header: {
+                    left: 'none',
+                    center: 'title',
+                },
+                events: '/all_courses',
               });
         
             });
