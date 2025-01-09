@@ -19,9 +19,9 @@ class RegisterForm(UserCreationForm):
         self.fields['password2'].widget.attrs.update({'class': 'form-control', 'placeholder': 'Confirm Password'})
 
 class UpdateUserForm(forms.ModelForm):
-    first_name = forms.CharField(label="Nama", max_length=100, widget=forms.TextInput(attrs={'class':'form-control', 'placeholder':'First Name'}))
-    last_name = forms.CharField(label="", max_length=100, widget=forms.TextInput(attrs={'class':'form-control', 'placeholder':'Last Name'}))
-    email = forms.EmailField(label="Emel", widget=forms.TextInput(attrs={'class':'form-control', 'placeholder':'Email Address'}))
+    first_name = forms.CharField(label="First Name", max_length=100, widget=forms.TextInput(attrs={'class':'form-control', 'placeholder':'First Name'}))
+    last_name = forms.CharField(label="Last Name", max_length=100, widget=forms.TextInput(attrs={'class':'form-control', 'placeholder':'Last Name'}))
+    email = forms.EmailField(label="Email", widget=forms.TextInput(attrs={'class':'form-control', 'placeholder':'Email Address'}))
 
     class Meta:
         model = User
@@ -34,7 +34,7 @@ class UpdateUserForm(forms.ModelForm):
         self.fields['last_name'].widget.attrs.update({'class': 'form-control', 'placeholder': 'Last Name'})
 
 class UpdateStaffForm(forms.ModelForm):
-    department = forms.CharField(label="", max_length=100, widget=forms.TextInput(attrs={'class':'form-control', 'placeholder':'Department'}))
+    department = forms.CharField(label="Department", max_length=100, widget=forms.TextInput(attrs={'class':'form-control', 'placeholder':'Department'}))
     
     class Meta:
         model = Staff
